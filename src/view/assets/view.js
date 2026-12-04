@@ -354,8 +354,8 @@
     graphFocus.setAttribute("role", "button");
     graphFocus.setAttribute("aria-label", "View content for " + node.title);
     var degree = degreeById.get(node.id) || 0;
-    graphFocus.innerHTML = '<div class="graph-focus-main"><strong>' + escapeHtml(node.title) + '</strong><span>' + escapeHtml(node.kind) + ' - ' + degree + ' connection' + (degree > 1 ? "s" : "") + '</span></div>' +
-      '<div class="graph-focus-tag"><span class="graph-focus-action">Details</span></div>';
+    graphFocus.innerHTML = '<div class="graph-focus-main"><strong>' + escapeHtml(node.title) + '</strong><span>' + escapeHtml(node.kind) + ' · ' + degree + ' connection' + (degree > 1 ? "s" : "") + '</span></div>' +
+      '<div class="graph-focus-tag"><span class="graph-focus-action">Open details</span></div>';
   }
 
   function renderDetail() {
@@ -1672,7 +1672,7 @@
 
   function syncDetailHeight() {
     if (!graphWrap || !detailPanel) return;
-    if (window.matchMedia("(max-width: 61.25em)").matches) {
+    if (window.matchMedia("(max-width: 68em)").matches) {
       detailPanel.style.height = "";
       detailPanel.style.maxHeight = "";
       return;

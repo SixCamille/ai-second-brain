@@ -14,11 +14,12 @@ export async function renderIndexPage(store) {
     <link rel="stylesheet" href="${assetPath("/assets/styles.css")}">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#graph-title">Skip to memory map</a>
+    <main id="main-content">
       <div class="intro">
         <div class="intro-text">
           <h1>AI Second Brain</h1>
-          <p>Structured JSON memory organized as objects and relations. Click a node to read its details and connections.</p>
+          <p>Explore ${overview.objectCount} structured memories and the ${overview.relationCount} relations between them. Select a node to inspect its context.</p>
         </div><!--
         --><div class="metrics" aria-label="Statistics">
           <div class="metric">
@@ -36,25 +37,25 @@ export async function renderIndexPage(store) {
           <div class="panel">
             <div class="graph-header">
               <div>
-                <h2 id="graph-title">Visual Map</h2>
-                <p id="graph-caption">${overview.nodes.length} loaded nodes</p>
+                <h2 id="graph-title">Memory map</h2>
+                <p id="graph-caption">${overview.nodes.length} nodes in view</p>
               </div><!--
               --><div class="graph-actions">
-                <button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out">-</button>
-                <button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+                <button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out">${interfaceIcon("minus")}</button>
+                <button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in">${interfaceIcon("plus")}</button>
                 <button class="plain-button" id="search-toggle" type="button" aria-haspopup="dialog" aria-controls="search-popover" aria-expanded="false">Search</button>
               </div>
             </div>
           </div>
-          <div class="graph" id="graph" aria-label="Node graph"></div>
-          <div class="graph-focus" id="graph-focus"></div>
+          <div class="graph" id="graph" aria-label="Node graph" aria-describedby="graph-caption"></div>
+          <div class="graph-focus" id="graph-focus" aria-live="polite"></div>
         </section><!--
         --><aside class="panel detail" aria-labelledby="detail-title">
           <div class="detail-head" id="detail"></div>
           <div class="section-stack content-section">
             <div class="content-head">
-              <h3>Content</h3><!--
-              --><span class="content-head-action"><button class="content-detail-button" id="content-open" type="button">View details</button></span>
+              <h3>Summary</h3><!--
+              --><span class="content-head-action"><button class="content-detail-button" id="content-open" type="button">Read all</button></span>
             </div>
             <div id="content"></div>
           </div>
@@ -66,7 +67,7 @@ export async function renderIndexPage(store) {
       </div>
       <section class="latest-section" aria-label="Recent activity">
         <div class="panel section-stack history-panel">
-          <h2>History</h2>
+          <h2>Recent activity</h2>
           ${renderActivity(overview.activity, overview.kinds)}
         </div><!--
         --><div class="panel section-stack deadlines-panel">
@@ -83,7 +84,7 @@ export async function renderIndexPage(store) {
         <div class="search-card">
           <div class="search-card-head">
             <div class="search-card-title"><h2 id="search-title">Search</h2></div><!--
-            --><div class="search-card-close"><button class="icon-button" id="search-close" type="button" aria-label="Close">&times;</button></div>
+            --><div class="search-card-close"><button class="icon-button" id="search-close" type="button" aria-label="Close">${interfaceIcon("close")}</button></div>
           </div>
           <input class="search" id="search" type="search" placeholder="Search a node" autocomplete="off">
           <div class="nodes" id="node-list"></div>
@@ -92,8 +93,8 @@ export async function renderIndexPage(store) {
       <div class="content-popover" id="content-popover" role="dialog" aria-modal="true" aria-labelledby="content-popover-title">
         <div class="content-card">
           <div class="content-card-head">
-            <div class="content-card-title"><h2 id="content-popover-title">Node Content</h2></div><!--
-            --><div class="content-card-close"><button class="icon-button" id="content-close" type="button" aria-label="Close">&times;</button></div>
+            <div class="content-card-title"><h2 id="content-popover-title">Full content</h2></div><!--
+            --><div class="content-card-close"><button class="icon-button" id="content-close" type="button" aria-label="Close">${interfaceIcon("close")}</button></div>
           </div>
           <div id="content-detail"></div>
         </div>
@@ -101,8 +102,8 @@ export async function renderIndexPage(store) {
       <div class="launch-popover" id="launch-popover" role="dialog" aria-modal="true" aria-labelledby="launch-title">
         <div class="launch-card">
           <div class="content-card-head">
-            <div class="content-card-title"><h2 id="launch-title">MCP Access</h2></div><!--
-            --><div class="content-card-close"><button class="icon-button" id="launch-close" type="button" aria-label="Close">&times;</button></div>
+            <div class="content-card-title"><h2 id="launch-title">MCP access</h2></div><!--
+            --><div class="content-card-close"><button class="icon-button" id="launch-close" type="button" aria-label="Close">${interfaceIcon("close")}</button></div>
           </div>
           <div class="launch-row">
             <h3>MCP URL</h3>
@@ -157,7 +158,7 @@ function renderCompletedNodes(nodes = []) {
     return "";
   }
   return `<div class="completed-group">
-    <h3>Recently Completed</h3>
+    <h3>Recently completed</h3>
     <ul class="deadline-list completed-list">${nodes
       .map((node) => {
         const item = `
@@ -206,6 +207,15 @@ function renderAgent(by) {
   const src = assetPath(`/assets/agents/${logo}`);
   const image = `<img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block'">`;
   return `<span class="activity-agent" title="Agent ${escapeHtml(label)}">${image}<span class="activity-agent-fallback">${escapeHtml(initials)}</span></span>`;
+}
+
+function interfaceIcon(name) {
+  const paths = {
+    close: '<path d="M6 6l12 12M18 6 6 18"></path>',
+    minus: '<path d="M5 12h14"></path>',
+    plus: '<path d="M12 5v14M5 12h14"></path>'
+  };
+  return `<svg class="control-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">${paths[name] || paths.close}</svg>`;
 }
 
 function renderRelationActivityTitle(item) {

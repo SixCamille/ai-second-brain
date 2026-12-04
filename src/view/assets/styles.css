@@ -5,17 +5,34 @@
   --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace;
   font-family: var(--font-body);
   font-feature-settings: "ss01", "cv01";
-  --line: color-mix(in srgb, CanvasText 15%, Canvas 85%);
-  --muted: color-mix(in srgb, CanvasText 62%, Canvas 38%);
-  --soft: color-mix(in srgb, CanvasText 6%, Canvas 94%);
-  --surface: color-mix(in srgb, CanvasText 3%, Canvas 97%);
-  --surface-raised: color-mix(in srgb, CanvasText 1%, Canvas 99%);
-  --strong: color-mix(in srgb, CanvasText 88%, Canvas 12%);
-  --accent: #2563eb;
-  --accent-soft: color-mix(in srgb, #2563eb 14%, Canvas 86%);
+  --page: #f7f6f2;
+  --line: #d9d7cf;
+  --muted: #65645e;
+  --soft: #eceae3;
+  --surface: #f0eee7;
+  --surface-raised: #fffefa;
+  --strong: #20211f;
+  --accent: #176b5d;
+  --accent-soft: #dcece7;
   --green: #059669;
   --amber: #b45309;
   --red: #dc2626;
+  --control-radius: 0.625rem;
+  --card-radius: 0.875rem;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111210;
+    --line: #30322e;
+    --muted: #aaa99f;
+    --soft: #20221f;
+    --surface: #191b18;
+    --surface-raised: #161815;
+    --strong: #f1f0e9;
+    --accent: #77c8b5;
+    --accent-soft: #1d3832;
+  }
 }
 * {
   box-sizing: border-box;
@@ -23,9 +40,17 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: Canvas;
-  color: CanvasText;
+  background: var(--page);
+  color: var(--strong);
   overflow-x: hidden;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, var(--page) 72%);
+  color: var(--strong);
+}
+* {
+  scrollbar-color: var(--muted) var(--surface);
+  scrollbar-width: thin;
 }
 button,
 input {
@@ -34,50 +59,69 @@ input {
 button {
   color: inherit;
 }
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--control-radius);
+  background: var(--strong);
+  color: var(--page);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 160ms var(--motion-ease);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
 main {
-  width: 88.75em;
+  width: 90rem;
   max-width: 100%;
   margin: 0 auto;
-  padding: 2.5em 1em;
+  padding: 2.5rem 2rem 2rem;
 }
 h1 {
-  margin: 0 0 0.227em;
+  margin: 0 0 0.5rem;
   font-family: var(--font-display);
-  font-size: clamp(1.75em, 5vw, 2.75em);
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.063em;
-  font-weight: 650;
+  font-size: 1.125rem;
+  font-weight: 600;
   letter-spacing: 0;
 }
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.938em;
-  font-weight: 650;
+  font-size: 0.938rem;
+  font-weight: 600;
   letter-spacing: 0;
 }
 p {
   margin: 0;
   color: var(--muted);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .intro {
-  margin-bottom: 1.75em;
+  margin-bottom: 2rem;
 }
 .intro-text {
   display: inline-block;
-  width: 70%;
+  width: 64%;
   vertical-align: bottom;
+}
+.intro-text p {
+  max-width: 68ch;
 }
 .metrics {
   display: inline-block;
-  width: 30%;
+  width: 36%;
   text-align: right;
   vertical-align: bottom;
 }
@@ -85,11 +129,10 @@ p {
   display: inline-block;
   width: 48%;
   min-width: 0;
-  padding: 0.875em;
+  padding: 1rem;
   border: thin solid var(--line);
-  border-radius: 0.5em;
+  border-radius: var(--card-radius);
   background: var(--surface);
-  box-shadow: 0 0.5em 1.75em color-mix(in srgb, CanvasText 6%, transparent);
   text-align: left;
   vertical-align: top;
 }
@@ -99,9 +142,10 @@ p {
 .metric strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.688em;
-  font-weight: 650;
+  font-size: 1.75rem;
+  font-weight: 500;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .metric span,
 .kind span,
@@ -112,11 +156,10 @@ p {
   font-size: 0.813em;
 }
 .panel {
-  border: thin solid color-mix(in srgb, CanvasText 11%, Canvas 89%);
-  border-radius: 0.5em;
-  padding: 1em;
+  border: thin solid var(--line);
+  border-radius: var(--card-radius);
+  padding: 1rem;
   background: var(--surface-raised);
-  box-shadow: 0 0.5em 1.875em color-mix(in srgb, CanvasText 5%, transparent);
   min-width: 0;
 }
 .toolbar {
@@ -128,41 +171,60 @@ p {
 .icon-button,
 .plain-button {
   border: thin solid var(--line);
-  border-radius: 0.5em;
-  background: Canvas;
-  color: CanvasText;
+  border-radius: var(--control-radius);
+  background: var(--surface-raised);
+  color: var(--strong);
   cursor: pointer;
+  transition: background-color 160ms var(--motion-ease), border-color 160ms var(--motion-ease), color 160ms var(--motion-ease), transform 120ms var(--motion-ease);
 }
 .icon-button {
-  width: 2.375em;
-  height: 2.375em;
+  width: 2.5rem;
+  height: 2.5rem;
   display: inline-block;
-  font-size: 1.125em;
-  line-height: 2em;
+  padding: 0.625rem;
+  line-height: 1;
   text-align: center;
   vertical-align: middle;
+}
+.control-icon {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
 }
 .plain-button {
   font-family: var(--font-display);
   font-size: 0.875em;
-  font-weight: 520;
-  padding: 0.571em 0.786em;
+  font-weight: 500;
+  min-height: 2.5rem;
+  padding: 0.625rem 0.875rem;
 }
 .icon-button:not(:disabled):hover,
 .icon-button:not(:disabled):focus-visible,
 .plain-button:not(:disabled):hover,
 .plain-button:not(:disabled):focus-visible {
   border-color: color-mix(in srgb, var(--accent) 40%, Canvas 60%);
-  background: color-mix(in srgb, var(--accent) 9%, Canvas 91%);
-  outline: none;
+  background: var(--accent-soft);
+}
+.icon-button:not(:disabled):active,
+.plain-button:not(:disabled):active {
+  transform: scale(0.98);
+}
+:where(button, input, [tabindex="0"]):focus-visible {
+  outline: 0.1875rem solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 0.125rem;
 }
 .search {
   width: 100%;
   border: thin solid var(--line);
-  border-radius: 0.5em;
-  padding: 0.563em 0.688em;
-  background: Canvas;
-  color: CanvasText;
+  border-radius: var(--control-radius);
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--surface-raised);
+  color: var(--strong);
+  caret-color: var(--accent);
 }
 .kinds {
   margin-top: 0.875em;
@@ -193,8 +255,9 @@ p {
 .node-button {
   width: 100%;
   border: thin solid transparent;
-  border-radius: 0.5em;
-  padding: 0.625em;
+  border-radius: var(--control-radius);
+  min-height: 2.75rem;
+  padding: 0.75rem;
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -203,7 +266,6 @@ p {
 .node-button:focus-visible {
   border-color: color-mix(in srgb, var(--accent) 40%, Canvas 60%);
   background: color-mix(in srgb, var(--accent) 9%, Canvas 91%);
-  outline: none;
 }
 .node-button.is-active {
   border-color: color-mix(in srgb, var(--accent) 44%, Canvas 56%);
@@ -212,7 +274,7 @@ p {
 .node-title {
   margin-bottom: 0.25em;
   font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 600;
   text-align: right;
 }
 .node-title-main {
@@ -238,8 +300,8 @@ p {
 .tag {
   display: inline-block;
   border: thin solid color-mix(in srgb, var(--tag-stroke, CanvasText) 34%, Canvas 66%);
-  border-radius: 999em;
-  padding: 0.167em 0.667em;
+  border-radius: 0.375rem;
+  padding: 0.1875rem 0.5rem;
   background: var(--tag-fill, color-mix(in srgb, CanvasText 8%, Canvas 92%));
   color: var(--tag-stroke, color-mix(in srgb, CanvasText 68%, Canvas 32%));
   font-family: var(--font-display);
@@ -259,8 +321,8 @@ p {
 }
 .graph-wrap {
   display: inline-block;
-  width: 76%;
-  padding-right: 1.125em;
+  width: 72%;
+  padding-right: 1.5rem;
   font-size: 1rem;
   vertical-align: top;
 }
@@ -287,7 +349,7 @@ p {
   min-height: 45em;
   max-height: 45em;
   border: thin solid var(--line);
-  border-radius: 0.5em;
+  border-radius: var(--card-radius);
   background:
     linear-gradient(color-mix(in srgb, CanvasText 9%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, CanvasText 9%, transparent) 1px, transparent 1px),
@@ -313,7 +375,7 @@ p {
 }
 .graph-node {
   cursor: pointer;
-  transition: opacity 160ms ease;
+  transition: opacity 160ms var(--motion-ease);
 }
 .graph-node.is-far {
   opacity: 0.28;
@@ -361,7 +423,7 @@ p {
 .graph-label {
   fill: var(--strong);
   font-size: 0.875em;
-  font-weight: 650;
+  font-weight: 600;
   opacity: 0;
   paint-order: stroke;
   pointer-events: none;
@@ -378,13 +440,13 @@ p {
 }
 .graph-label.is-cluster-hub {
   font-size: 1.125em;
-  font-weight: 800;
+  font-weight: 600;
 }
 .graph-focus {
   min-height: 3.25em;
-  border: thin solid color-mix(in srgb, CanvasText 12%, Canvas 88%);
-  border-radius: 0.5em;
-  padding: 0.625em 0.75em;
+  border: thin solid var(--line);
+  border-radius: var(--control-radius);
+  padding: 0.75rem;
   background: var(--surface-raised);
   cursor: pointer;
   text-align: right;
@@ -392,8 +454,7 @@ p {
 .graph-focus:hover,
 .graph-focus:focus-visible {
   border-color: color-mix(in srgb, var(--accent) 40%, Canvas 60%);
-  background: color-mix(in srgb, var(--accent) 9%, Canvas 91%);
-  outline: none;
+  background: var(--accent-soft);
 }
 .graph-focus-main {
   display: inline-block;
@@ -411,13 +472,13 @@ p {
 .graph-focus-action {
   display: inline-block;
   max-width: 100%;
-  border-radius: 0.5em;
-  padding: 0.333em 0.583em;
-  background: Canvas;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.5rem;
+  background: var(--surface);
   color: var(--strong);
   font-family: var(--font-display);
   font-size: 0.75rem;
-  font-weight: 650;
+  font-weight: 600;
   text-align: center;
   white-space: nowrap;
 }
@@ -430,7 +491,7 @@ p {
 .graph-focus strong {
   display: block;
   font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -449,7 +510,7 @@ p {
 }
 .detail {
   display: inline-block;
-  width: 24%;
+  width: 28%;
   min-height: 0;
   overflow: auto;
   font-size: 1rem;
@@ -504,10 +565,10 @@ p {
   overflow: auto;
   display: inline-block;
   border: thin solid var(--line);
-  border-radius: 0.5em;
-  padding: 1em;
-  background: Canvas;
-  box-shadow: 0 1.25em 4.375em color-mix(in srgb, CanvasText 18%, transparent);
+  border-radius: var(--card-radius);
+  padding: 1rem;
+  background: var(--surface-raised);
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, #000 24%, transparent);
   text-align: left;
   vertical-align: top;
 }
@@ -521,10 +582,10 @@ p {
   overflow: auto;
   display: inline-block;
   border: thin solid color-mix(in srgb, CanvasText 12%, Canvas 88%);
-  border-radius: 0.5em;
-  padding: 1em;
-  background: Canvas;
-  box-shadow: 0 1.25em 4.375em color-mix(in srgb, CanvasText 16%, transparent);
+  border-radius: var(--card-radius);
+  padding: 1rem;
+  background: var(--surface-raised);
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, #000 22%, transparent);
   text-align: left;
   vertical-align: top;
 }
@@ -621,14 +682,15 @@ p {
   display: inline-block;
   width: 100%;
   border: thin solid color-mix(in srgb, CanvasText 14%, Canvas 86%);
-  border-radius: 0.5em;
-  padding: 0.417em 0.583em;
-  background: Canvas;
+  border-radius: var(--control-radius);
+  min-height: 2.5rem;
+  padding: 0.5rem 0.625rem;
+  background: var(--surface-raised);
   color: var(--strong);
   cursor: pointer;
   font-family: var(--font-display);
   font-size: 0.75em;
-  font-weight: 650;
+  font-weight: 500;
   text-align: center;
   vertical-align: middle;
 }
@@ -636,14 +698,13 @@ p {
 .content-detail-button:focus-visible {
   border-color: color-mix(in srgb, var(--accent) 40%, Canvas 60%);
   background: color-mix(in srgb, var(--accent) 9%, Canvas 91%);
-  outline: none;
 }
 .detail-title strong {
   display: block;
   width: 100%;
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
   text-align: left;
@@ -665,12 +726,12 @@ p {
   margin-left: 0.5em;
   padding: 0.28em 0.55em;
   border: 1px solid color-mix(in srgb, var(--muted) 24%, Canvas 76%);
-  border-radius: 999px;
+  border-radius: 0.375rem;
   background: color-mix(in srgb, var(--muted) 7%, Canvas 93%);
   color: var(--strong);
   font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   vertical-align: middle;
@@ -749,8 +810,9 @@ p {
 .activity-item {
   width: 100%;
   border: thin solid color-mix(in srgb, CanvasText 10%, Canvas 90%);
-  border-radius: 0.5em;
-  padding: 0.563em 0.625em;
+  border-radius: var(--control-radius);
+  min-height: 2.5rem;
+  padding: 0.625rem;
   background: var(--surface);
   text-align: left;
 }
@@ -772,9 +834,9 @@ p {
 }
 .relation-list button {
   display: block;
-  min-height: 0;
+  min-height: 2.5rem;
   border-color: transparent;
-  padding: 0.385em 0;
+  padding: 0.5rem 0;
   background: transparent;
   font-size: 0.813em;
   line-height: 1.25;
@@ -804,7 +866,7 @@ p {
   width: 24%;
   color: var(--muted);
   font-size: 0.923em;
-  font-weight: 650;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -814,23 +876,19 @@ p {
   display: inline-block;
   width: 18%;
   border: thin solid color-mix(in srgb, #f43f5e 16%, Canvas 84%);
-  border-radius: 999em;
+  border-radius: 0.375rem;
   padding: 0.1em 0.5em;
   background: color-mix(in srgb, #f43f5e 6%, Canvas 94%);
   color: color-mix(in srgb, #f43f5e 55%, CanvasText 45%);
   font-family: var(--font-mono);
   font-size: 0.9em;
-  font-weight: 650;
+  font-weight: 600;
   text-align: center;
   vertical-align: middle;
 }
 .relation-importance svg {
   width: 1em;
   height: 1em;
-  margin-right: 0.3em;
-  vertical-align: -0.15em;
-  fill: currentColor;
-}
   margin-right: 0.3em;
   vertical-align: -0.15em;
   fill: currentColor;
@@ -859,7 +917,7 @@ p {
   margin-right: 0.667em;
   color: var(--muted);
   font-size: 0.75em;
-  font-weight: 650;
+  font-weight: 500;
   vertical-align: baseline;
 }
 .deadline-date {
@@ -867,7 +925,7 @@ p {
   width: 30%;
   color: color-mix(in srgb, var(--muted) 86%, CanvasText 14%);
   font-size: 0.75em;
-  font-weight: 750;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: middle;
@@ -886,7 +944,7 @@ p {
   width: 16%;
   color: var(--muted);
   font-size: 0.75em;
-  font-weight: 650;
+  font-weight: 500;
   overflow: hidden;
   text-align: right;
   text-overflow: ellipsis;
@@ -929,7 +987,7 @@ p {
 }
 .completed-group h3 {
   margin: 0 0 0.875em;
-  color: CanvasText;
+  color: var(--strong);
   font-size: 1.063em;
   letter-spacing: 0;
 }
@@ -976,7 +1034,7 @@ p {
   margin: 0 0 1.125em;
   font-family: var(--font-display);
   font-size: 1.375em;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--strong);
 }
@@ -1013,10 +1071,10 @@ p {
   overflow: auto;
   display: inline-block;
   border: thin solid color-mix(in srgb, CanvasText 12%, Canvas 88%);
-  border-radius: 0.5em;
-  padding: 1em;
-  background: Canvas;
-  box-shadow: 0 1.25em 4.375em color-mix(in srgb, CanvasText 16%, transparent);
+  border-radius: var(--card-radius);
+  padding: 1rem;
+  background: var(--surface-raised);
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, #000 22%, transparent);
   text-align: left;
   vertical-align: top;
 }
@@ -1027,7 +1085,7 @@ p {
   display: block;
   width: 100%;
   border: thin solid color-mix(in srgb, CanvasText 12%, Canvas 88%);
-  border-radius: 0.5em;
+  border-radius: var(--control-radius);
   padding: 0.625em;
   background: var(--surface);
   color: var(--strong);
@@ -1066,7 +1124,7 @@ p {
   display: inline-block;
   width: 14%;
   font-size: 0.75em;
-  font-weight: 800;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: middle;
@@ -1105,7 +1163,7 @@ p {
   top: 0;
   color: var(--accent-strong);
   font-size: 0.688em;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 2.45;
   text-align: center;
 }
@@ -1131,7 +1189,6 @@ p {
 .activity-clickable:focus-visible {
   border-color: color-mix(in srgb, var(--accent) 48%, Canvas 52%);
   background: color-mix(in srgb, var(--accent) 9%, Canvas 91%);
-  outline: none;
 }
 .activity-static {
   border-color: color-mix(in srgb, CanvasText 12%, Canvas 88%);
@@ -1163,7 +1220,7 @@ p {
   color: var(--muted);
   font-family: var(--font-display);
   font-size: 0.813em;
-  font-weight: 700;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: middle;
@@ -1184,7 +1241,7 @@ p {
   width: 18%;
   color: var(--muted);
   font-size: 0.75em;
-  font-weight: 650;
+  font-weight: 500;
   overflow: hidden;
   text-align: right;
   text-overflow: ellipsis;
@@ -1203,7 +1260,7 @@ p {
   width: 1.75em;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
 }
 .activity-relation-title .activity-relation-type {
@@ -1211,7 +1268,7 @@ p {
   margin-left: 0.5em;
   color: var(--muted);
   font-size: 0.833em;
-  font-weight: 700;
+  font-weight: 500;
 }
 .empty {
   padding: 0.875em;
@@ -1223,7 +1280,7 @@ code {
   font-size: 0.75em;
   color: var(--muted);
 }
-@media (max-width: 61.25em) {
+@media (max-width: 68em) {
   .intro-text,
   .metrics,
   .graph-wrap,
@@ -1246,16 +1303,15 @@ code {
 @media (max-width: 40em) {
   main {
     width: 100%;
-    padding: 1.5em 0.688em;
+    padding: 1.5rem 1rem;
   }
   .metric,
   .metric + .metric {
     width: 48%;
     margin-left: 0;
-    padding: 0.5em 0.625em;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.375em;
+    padding: 0.75rem;
+    display: inline-block;
+    vertical-align: top;
   }
   .metric + .metric {
     margin-left: 4%;
@@ -1264,6 +1320,9 @@ code {
   .metric strong {
     font-size: 1.375em;
     display: inline;
+  }
+  .metric span {
+    margin-left: 0.25rem;
   }
   .latest-section > .panel + .panel {
     margin-left: 0;
